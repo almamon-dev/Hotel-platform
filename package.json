@@ -1,0 +1,13 @@
+{
+  "name": "hotel-platform",
+  "private": true,
+  "scripts": {
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "frontend:dev": "pnpm --dir frontend dev",
+    "frontend:build": "pnpm --dir frontend build",
+    "backend:dev": "cd backend && php artisan serve --host=0.0.0.0 --port=8000",
+    "rust:dev": "cargo run --manifest-path rust-engine/Cargo.toml"
+  }
+}

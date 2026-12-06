@@ -1,0 +1,33 @@
+
+> @hotel/booking-engine@0.1.0 build /home/mamon/Mamon/hotel-platform/apps/booking-engine
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+ ✓ Compiled successfully in 7.3s
+   Linting and checking validity of types     ✓ Linting and checking validity of types 
+   Collecting page data     ✓ Collecting page data 
+ ✓ Generating static pages (6/6)
+   Collecting build traces     ✓ Collecting build traces 
+   Finalizing page optimization     ✓ Finalizing page optimization 
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      162 B         106 kB
+├ ○ /_not-found                            994 B         104 kB
+├ ○ /login                               1.95 kB         108 kB
+└ ○ /register                             2.4 kB         109 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/399-8e58635d25abd584.js       46.6 kB
+  ├ chunks/4bb423f9-ac68d612ccf6f8ab.js  54.2 kB
+  └ other shared chunks (total)          1.92 kB
+
+
+○  (Static)  prerendered as static content
+

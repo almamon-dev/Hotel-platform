@@ -1,5 +1,20 @@
+# Environment
 .env
-target/
-node_modules/
-.next/
-.turbo/
+.env.local
+.env.*.local
+
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Backend (Laravel)
+backend/vendor/
+backend/storage/*.key
+backend/public/hot
+backend/public/storage
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitignore
+
+# Rust
+rust-engine/target/
