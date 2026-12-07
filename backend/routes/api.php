@@ -1,10 +1,15 @@
 <?php
 
-use App\Http\Controllers\Api\PricingController;
 use Illuminate\Support\Facades\Route;
 
+/*
+|--------------------------------------------------------------------------
+| Modular API Route Loader (v1)
+|--------------------------------------------------------------------------
+| Each module in app/Modules/<ModuleName>/ owns its own routes.php file.
+*/
 Route::prefix('v1')->group(function (): void {
-    Route::get('/status', [PricingController::class, 'status']);
-    Route::post('/pricing/quote', [PricingController::class, 'quote']);
+    foreach (glob(app_path('Modules/*/routes.php')) ?: [] as $routeFile) {
+        require $routeFile;
+    }
 });
-

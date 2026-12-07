@@ -2,8 +2,20 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8010";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -50,86 +62,118 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="admin-auth-page">
-      <div className="admin-auth-wrap">
-        <Link href="/" className="admin-brand">
-          <span className="admin-brand-mark">AO</span>
-          <span>
-            <span className="admin-brand-title">Aurelia Ops</span>
-            <span className="admin-brand-sub">Hotel Admin Console</span>
+    <main className="min-h-screen grid place-items-center p-6 bg-[#0b0f17] bg-[radial-gradient(circle_at_15%_15%,rgba(56,189,248,0.16),transparent_42%),radial-gradient(circle_at_85%_85%,rgba(99,102,241,0.14),transparent_45%)] text-slate-100">
+      <div className="w-full max-w-[460px]">
+        <Link href="/" className="mb-6 inline-flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 font-bold text-[#0b0f17]">
+            AO
+          </span>
+          <span className="flex flex-col">
+            <span className="font-bold text-base">Aurelia Ops</span>
+            <span className="text-[11px] uppercase tracking-[0.14em] text-sky-400">
+              Hotel Admin Console
+            </span>
           </span>
         </Link>
 
-        <section className="admin-card">
-          <h1 className="admin-title">Staff Sign In</h1>
-          <p className="admin-subtitle">
-            Access room inventory, pricing rules, and front-desk reservations.
-          </p>
+        <Card className="border-slate-800 bg-[#121826] text-slate-100 shadow-2xl">
+          <CardHeader>
+            <CardTitle className="font-sans text-2xl text-white">
+              Staff Sign In
+            </CardTitle>
+            <CardDescription className="text-slate-400">
+              Access room inventory, pricing rules, and front-desk reservations.
+            </CardDescription>
+          </CardHeader>
 
-          <form className="admin-form" onSubmit={handleSubmit} noValidate>
-            {error && <div className="admin-alert error">{error}</div>}
-            {success && <div className="admin-alert success">{success}</div>}
+          <CardContent>
+            <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+              {error && (
+                <div className="rounded-[3px] border border-red-500/30 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-300">
+                  {error}
+                </div>
+              )}
+              {success && (
+                <div className="rounded-[3px] border border-emerald-500/30 bg-emerald-500/15 px-3.5 py-2.5 text-xs text-emerald-300">
+                  {success}
+                </div>
+              )}
 
-            <div className="admin-field">
-              <label className="admin-label" htmlFor="admin-email">
-                Work email
-              </label>
-              <input
-                id="admin-email"
-                type="email"
-                className="admin-input"
-                placeholder="manager@hotel.com"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="admin-field">
-              <div className="admin-label-row">
-                <label className="admin-label" htmlFor="admin-password">
-                  Password
-                </label>
-                <Link href="/admin/register" className="admin-link">
-                  Need access?
-                </Link>
-              </div>
-              <div className="admin-input-wrap">
-                <input
-                  id="admin-password"
-                  type={showPassword ? "text" : "password"}
-                  className="admin-input has-toggle"
-                  placeholder="Enter staff password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+              <div className="space-y-1.5">
+                <Label htmlFor="admin-email" className="text-slate-300">
+                  Work email
+                </Label>
+                <Input
+                  id="admin-email"
+                  type="email"
+                  placeholder="manager@hotel.com"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="bg-[#182133] text-slate-100 placeholder:text-slate-500"
                   required
                 />
-                <button
-                  type="button"
-                  className="admin-toggle-btn"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
               </div>
-            </div>
 
-            <button type="submit" className="admin-submit" disabled={loading}>
-              {loading ? "Signing in..." : "Sign in to Console"}
-            </button>
-          </form>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="admin-password" className="text-slate-300">
+                    Password
+                  </Label>
+                  <Link
+                    href="/admin/register"
+                    className="text-xs font-semibold text-sky-400 hover:underline"
+                  >
+                    Need access?
+                  </Link>
+                </div>
+                <div className="relative">
+                  <Input
+                    id="admin-password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter staff password"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="bg-[#182133] pr-10 text-slate-100 placeholder:text-slate-500"
+                    required
+                  />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
 
-          <p className="admin-footer">
-            Onboarding a new property?{" "}
-            <Link href="/admin/register" className="admin-link">
-              Register property account
-            </Link>
-          </p>
-        </section>
+              <Button
+                type="submit"
+                size="lg"
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-sky-400 to-blue-600 text-[#0b0f17] font-bold hover:opacity-95"
+              >
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                {loading ? "Signing in..." : "Sign in to Console"}
+              </Button>
+            </form>
+          </CardContent>
+
+          <CardFooter>
+            <p className="text-sm text-slate-400">
+              Onboarding a new property?{" "}
+              <Link
+                href="/admin/register"
+                className="font-semibold text-sky-400 hover:underline"
+              >
+                Register property account
+              </Link>
+            </p>
+          </CardFooter>
+        </Card>
       </div>
     </main>
   );
 }
-
