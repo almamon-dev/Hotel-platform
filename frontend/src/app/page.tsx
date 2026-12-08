@@ -11,7 +11,7 @@ import {
 export default function HomePage() {
   return (
     <main className="min-h-screen grid place-items-center bg-[#f7f8fa] p-6">
-      <Card className="w-full max-w-2xl rounded-[4px] border-[#e5e8ee]">
+      <Card className="w-full max-w-2xl lg:max-w-4xl rounded-[4px] border-[#e5e8ee]">
         <CardHeader>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00687f]">
             Multi-Tenant Hospitality Cloud

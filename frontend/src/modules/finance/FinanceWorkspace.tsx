@@ -275,7 +275,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-200 bg-white" />
+            <div key={i} className="h-24 animate-pulse rounded-[3px] border border-slate-200 bg-white" />
           ))}
         </div>
       ) : null}
@@ -312,7 +312,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
 
           <div className="grid gap-4 lg:grid-cols-3">
             {/* Widget: Department Revenue */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Today&apos;s Revenue by Department
@@ -334,7 +334,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
             </div>
 
             {/* Widget: Payment Summary */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Payment Summary
@@ -362,7 +362,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
             </div>
 
             {/* Widget: AR Aging */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Receivables Aging
@@ -389,7 +389,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
             </div>
 
             {/* Widget: Payables */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Accounts Payable Schedule
               </h3>
@@ -408,7 +408,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
             </div>
 
             {/* Widget: VAT Summary (BD) */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Bangladesh VAT Summary
@@ -436,7 +436,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
             </div>
 
             {/* Widget: Budget vs Actual */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Budget vs Actual
@@ -466,7 +466,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
 
           {/* Widgets 9 & 10: Pending Approvals & Finance Alerts */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-slate-900">
                   Pending Approvals ({overview.pending_approvals?.count ?? 0})
@@ -486,7 +486,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
               ))}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-slate-900">
                   Control &amp; Risk Alerts ({(overview.alerts ?? []).length})
@@ -516,7 +516,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
       {/* 2. NIGHT AUDIT WIZARD */}
       {!loading && section === "fin:night-audit" && nightAudit && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-slate-200 bg-white p-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Business Date: {nightAudit.audit?.business_date}
@@ -533,7 +533,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
 
           <div className="space-y-2.5">
             {(nightAudit.steps ?? []).map((step: any) => (
-              <div key={step.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+              <div key={step.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-slate-200 bg-white p-4">
                 <div>
                   <p className="text-sm font-semibold text-slate-900">
                     Step {step.step_order}: {step.title}
@@ -560,7 +560,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+          <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
             <h3 className="text-sm font-semibold text-slate-900">Pre-Audit Exceptions</h3>
             {(nightAudit.exceptions ?? []).map((exc: any) => (
               <div key={exc.id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
@@ -630,7 +630,7 @@ export function FinanceWorkspace({ section, onNavigate }: FinanceWorkspaceProps)
           </SummaryCardGrid>
 
           {/* Post Double-Entry Journal Form */}
-          <form onSubmit={handlePostJournal} className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+          <form onSubmit={handlePostJournal} className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
             <h3 className="text-sm font-semibold text-slate-900">Post Double-Entry Manual Journal (Debit = Credit)</h3>
             <div className="grid gap-3 sm:grid-cols-4">
               <input

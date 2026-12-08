@@ -285,11 +285,11 @@ export default function PublicBookingPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto p-6 space-y-6">
+      <main className="max-w-7xl 2xl:max-w-[1600px] mx-auto p-4 sm:p-6 lg:px-8 space-y-6">
         {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
         {step === "manage" && (
-          <div className="rounded-xl border bg-white p-6 space-y-4">
+          <div className="rounded-[3px] border bg-white p-6 space-y-4">
             <h2 className="text-lg font-semibold">Manage Your Direct Booking</h2>
             <form onSubmit={handleLookup} className="flex gap-3">
               <input value={lookupCode} onChange={(e) => setLookupCode(e.target.value)} placeholder="Confirmation No (e.g. GH-XXXXXX)" required className="border rounded px-3 py-2 text-sm flex-1" />
@@ -301,7 +301,7 @@ export default function PublicBookingPage() {
 
         {step === "search" && (
           <>
-            <form onSubmit={handleSearch} className="rounded-xl border bg-white p-4 grid grid-cols-2 md:grid-cols-6 gap-3 items-end shadow-sm">
+            <form onSubmit={handleSearch} className="rounded-[3px] border bg-white p-4 grid grid-cols-2 md:grid-cols-6 gap-3 items-end shadow-sm">
               <div>
                 <label className="block text-xs text-slate-500 mb-1">{lang === "bn" ? "চেক-ইন" : "Check-in"}</label>
                 <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} required className="w-full border rounded px-2.5 py-2 text-sm" />
@@ -338,7 +338,7 @@ export default function PublicBookingPage() {
 
             <div className="space-y-4">
               {rooms.map((room) => (
-                <div key={room.room_type} className="rounded-xl border bg-white p-5 space-y-4 shadow-sm">
+                <div key={room.room_type} className="rounded-[3px] border bg-white p-5 space-y-4 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="text-lg font-bold">{room.room_type}</h3>
@@ -372,7 +372,7 @@ export default function PublicBookingPage() {
                 </div>
               ))}
               {rooms.length === 0 && !loading && (
-                <div className="rounded-xl border bg-white p-8 text-center text-sm text-slate-500">
+                <div className="rounded-[3px] border bg-white p-8 text-center text-sm text-slate-500">
                   Click &ldquo;Check Availability&rdquo; above to see live room types, rate plans, and transparent tax breakdowns.
                 </div>
               )}
@@ -383,11 +383,11 @@ export default function PublicBookingPage() {
         {step === "checkout" && selectedRoom && selectedPlan && (
           <form onSubmit={handleCheckout} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-2 space-y-4">
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
+              <div className="rounded-[3px] border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
                 Room locked for 10 minutes (Hold: <strong>{holdToken}</strong> · Expires UTC: {holdExpires})
               </div>
 
-              <div className="rounded-xl border bg-white p-5 space-y-3">
+              <div className="rounded-[3px] border bg-white p-5 space-y-3">
                 <h3 className="font-semibold">Enhance Your Stay (Add-ons)</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   {addons.map((a) => (
@@ -402,7 +402,7 @@ export default function PublicBookingPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border bg-white p-5 space-y-3">
+              <div className="rounded-[3px] border bg-white p-5 space-y-3">
                 <h3 className="font-semibold">Guest Details & Payment</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <input value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Full Name" required className="border rounded px-3 py-2 text-sm" />
@@ -438,7 +438,7 @@ export default function PublicBookingPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border bg-white p-5 h-fit space-y-2">
+            <div className="rounded-[3px] border bg-white p-5 h-fit space-y-2">
               <h3 className="font-semibold">Price Summary</h3>
               <div className="text-sm font-medium">{selectedRoom.room_type} — {selectedPlan.code}</div>
               <div className="text-xs text-slate-500">{checkIn} → {checkOut} ({nights} night)</div>
@@ -453,7 +453,7 @@ export default function PublicBookingPage() {
         )}
 
         {step === "confirmed" && confirmed && (
-          <div className="rounded-xl border bg-white p-6 space-y-4">
+          <div className="rounded-[3px] border bg-white p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <span className={`px-2.5 py-1 rounded text-xs font-bold ${confirmed.status === "cancelled" ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-800"}`}>

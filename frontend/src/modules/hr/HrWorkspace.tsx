@@ -41,6 +41,39 @@ function fmtMoney(cents: number | null | undefined, currency = "BDT"): string {
   return `${currency} ${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
+function StatusPill({ value }: { value: string | null | undefined }) {
+  const raw = String(value ?? "unknown").trim();
+  const key = raw.toLowerCase();
+  const styleMap: Record<string, string> = {
+    open: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    active: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    approved: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    present: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    valid: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    resolved: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    interviewing: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    offered: "bg-sky-50 text-sky-700 border-sky-200",
+    scheduled: "bg-sky-50 text-sky-700 border-sky-200",
+    pending: "bg-amber-50 text-amber-800 border-amber-200",
+    late: "bg-amber-50 text-amber-800 border-amber-200",
+    expiring_soon: "bg-amber-50 text-amber-800 border-amber-200",
+    under_review: "bg-amber-50 text-amber-800 border-amber-200",
+    draft: "bg-slate-100 text-slate-700 border-slate-200",
+    closed: "bg-slate-100 text-slate-600 border-slate-200",
+    absent: "bg-rose-50 text-rose-700 border-rose-200",
+    expired: "bg-rose-50 text-rose-700 border-rose-200",
+    rejected: "bg-rose-50 text-rose-700 border-rose-200",
+  };
+  const cls = styleMap[key] ?? "bg-slate-100 text-slate-700 border-slate-200";
+  const label = raw.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return (
+    <span className={`inline-flex items-center rounded-[3px] border px-2 py-0.5 text-[11px] font-semibold ${cls}`}>
+      {label}
+    </span>
+  );
+}
+
 export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -95,10 +128,15 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
     void loadSection();
   }, [loadSection]);
 
-  async function handleApproveLeave(id: number) {
+  async function handleApproveLeave(id: number, refreshOverviewToo = false) {
     setError(null);
     try {
-      setLeaveData(await apiRequest(`/api/v1/hr/leave/${id}/approve`, { method: "POST" }));
+      const updated = await apiRequest(`/api/v1/hr/leave/${id}/approve`, { method: "POST" });
+      if (refreshOverviewToo) {
+        setOverview(await apiRequest("/api/v1/hr/overview"));
+      } else {
+        setLeaveData(updated as Record<string, any>);
+      }
       showNotice("Leave approved and conflicting roster shifts auto-cleared.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Leave approval failed");
@@ -133,7 +171,7 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-200 bg-white" />
+            <div key={i} className="h-24 animate-pulse rounded-[3px] border border-slate-200 bg-white" />
           ))}
         </div>
       ) : null}
@@ -169,7 +207,7 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
           </SummaryCardGrid>
 
           <div className="grid gap-4 lg:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Overtime &amp; Roster Summary
@@ -192,7 +230,7 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Turnover, Leave &amp; Training
@@ -215,7 +253,7 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Birthdays &amp; Quick Actions
@@ -239,6 +277,239 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
               </div>
             </div>
           </div>
+
+          {/* Enterprise Hotel Shift Coverage (24/7 Operations) */}
+          {(overview.shift_coverage ?? []).length > 0 && (
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-indigo-600" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    24/7 Shift Coverage — Today&apos;s Roster
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("hr:attendance-roster")}
+                  className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                >
+                  Manage Shifts &rarr;
+                </button>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {(overview.shift_coverage ?? []).map((s: any) => (
+                  <div
+                    key={s.id}
+                    className="rounded-[3px] border border-slate-200 bg-slate-50/70 px-3 py-2.5 flex items-center justify-between"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-slate-800">{s.name}</p>
+                      <p className="text-[11px] text-slate-500 font-mono">
+                        {s.start_time} – {s.end_time}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <span className="inline-flex items-center rounded-[3px] bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-700 font-mono">
+                        {s.scheduled_count ?? 0}
+                      </span>
+                      <p className="text-[10px] text-slate-400 mt-0.5 uppercase">{s.shift_type}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Department Staffing & Live Attendance Matrix + Pending Approvals / Compliance */}
+          <div className="grid gap-4 lg:grid-cols-12">
+            <div className="lg:col-span-7 rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Briefcase className="h-4 w-4 text-slate-600" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    Department Staffing &amp; Live Attendance
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("hr:employees")}
+                  className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                >
+                  All Staff &rarr;
+                </button>
+              </div>
+              {(overview.departments_breakdown ?? []).length === 0 ? (
+                <p className="text-xs text-slate-500 py-4 text-center">No departments configured yet.</p>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {(overview.departments_breakdown ?? []).map((dept: any) => {
+                    const total = Math.max(1, Number(dept.approved_headcount ?? dept.headcount ?? 1));
+                    const active = Number(dept.headcount ?? 0);
+                    const pct = Math.min(100, Math.round((active / total) * 100));
+                    const gap = Math.max(0, Number(dept.approved_headcount ?? 0) - active);
+                    return (
+                      <div key={dept.id} className="py-2.5 space-y-1.5">
+                        <div className="flex items-center justify-between text-xs gap-2">
+                          <span className="font-semibold text-slate-800">{dept.name}</span>
+                          <div className="flex items-center gap-2 text-[11px] font-mono">
+                            <span className="text-emerald-700 font-semibold">{dept.present ?? 0} present</span>
+                            {Number(dept.late ?? 0) > 0 && (
+                              <span className="text-amber-700">{dept.late} late</span>
+                            )}
+                            {Number(dept.on_leave ?? 0) > 0 && (
+                              <span className="text-sky-700">{dept.on_leave} leave</span>
+                            )}
+                            <span className="text-slate-500">
+                              {active}/{dept.approved_headcount}
+                            </span>
+                            {gap > 0 && (
+                              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                                -{gap} open
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-[#006a4e] transition-all"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
+              {/* Actionable Pending Leave Queue */}
+              <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <CalendarCheck className="h-4 w-4 text-amber-600" />
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      Pending Leave Approvals
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate("hr:leave")}
+                    className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                  >
+                    Full Queue &rarr;
+                  </button>
+                </div>
+                {(overview.pending_leave_items ?? []).length === 0 ? (
+                  <p className="text-xs text-slate-500 py-2">All leave requests are cleared.</p>
+                ) : (
+                  <div className="divide-y divide-slate-100">
+                    {(overview.pending_leave_items ?? []).map((lv: any) => (
+                      <div key={lv.id} className="py-2 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-slate-800 truncate">
+                            {lv.full_name}
+                            {lv.department_name ? (
+                              <span className="font-normal text-slate-500"> · {lv.department_name}</span>
+                            ) : null}
+                          </p>
+                          <p className="text-[11px] text-slate-500">
+                            {lv.leave_type_name} · {lv.start_date} to {lv.end_date}
+                          </p>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => void handleApproveLeave(lv.id, true)}
+                        >
+                          Approve
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Expiring Certifications & Contracts */}
+              <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Award className="h-4 w-4 text-rose-600" />
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      Compliance &amp; Contract Expiry
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate("hr:training-compliance")}
+                    className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                  >
+                    View All &rarr;
+                  </button>
+                </div>
+                {(overview.expiring_alerts ?? []).length === 0 ? (
+                  <p className="text-xs text-slate-500 py-2">No certifications or contracts expiring within 30 days.</p>
+                ) : (
+                  <div className="divide-y divide-slate-100">
+                    {(overview.expiring_alerts ?? []).map((al: any, idx: number) => {
+                      const urgent = Number(al.days_left ?? 99) <= 7;
+                      return (
+                        <div key={idx} className="py-2 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-slate-800 truncate">{al.title}</p>
+                            <p className="text-[11px] text-slate-500 truncate">
+                              {al.full_name} ({al.emp_code}) · {al.expiry_date}
+                            </p>
+                          </div>
+                          <span
+                            className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold font-mono ${
+                              urgent
+                                ? "bg-rose-100 text-rose-800"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {Number(al.days_left ?? 0) < 0 ? "Expired" : `${al.days_left}d left`}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Recent HR Audit Trail */}
+          {(overview.recent_audit ?? []).length > 0 && (
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-slate-600" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    Recent HR Governance &amp; Audit Activity
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("hr:audit")}
+                  className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                >
+                  Audit Log &rarr;
+                </button>
+              </div>
+              <div className="divide-y divide-slate-100">
+                {(overview.recent_audit ?? []).map((log: any) => (
+                  <div key={log.id} className="py-2 flex items-center justify-between gap-3 text-xs">
+                    <div className="min-w-0">
+                      <span className="font-semibold text-slate-800">{log.actor_name}</span>
+                      <span className="text-slate-500"> · {log.summary}</span>
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] text-slate-400">{log.action}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -390,12 +661,49 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
       {/* 6. RECRUITMENT */}
       {!loading && section === "hr:recruitment" && recruitData && (
         <DataTable
+          searchPlaceholder="Search job title or department..."
+          searchFilter={(r: any, q: string) =>
+            `${r.title ?? ""} ${r.department_name ?? ""} ${r.status ?? ""}`.toLowerCase().includes(q)
+          }
           columns={[
-            { key: "title", header: "Job Title", render: (r: any) => r.title },
-            { key: "department_name", header: "Department", render: (r: any) => r.department_name },
-            { key: "openings", header: "Openings", render: (r: any) => r.openings },
-            { key: "applicants_count", header: "Applicants", render: (r: any) => r.applicants_count },
-            { key: "status", header: "Stage", render: (r: any) => r.status },
+            {
+              key: "title",
+              header: "Job Title",
+              sortable: true,
+              sortValue: (r: any) => r.title ?? "",
+              render: (r: any) => <span className="font-semibold text-slate-900">{r.title}</span>,
+            },
+            {
+              key: "department_name",
+              header: "Department",
+              sortable: true,
+              sortValue: (r: any) => r.department_name ?? "",
+              render: (r: any) => r.department_name,
+            },
+            {
+              key: "openings",
+              header: "Openings",
+              align: "center",
+              sortable: true,
+              sortValue: (r: any) => Number(r.openings ?? 0),
+              render: (r: any) => <span className="font-mono font-semibold">{r.openings}</span>,
+            },
+            {
+              key: "applicants_count",
+              header: "Applicants",
+              align: "center",
+              sortable: true,
+              sortValue: (r: any) => Number(r.applicants_count ?? 0),
+              render: (r: any) => <span className="font-mono font-semibold">{r.applicants_count}</span>,
+            },
+            {
+              key: "status",
+              header: "Stage",
+              align: "center",
+              sortable: true,
+              sortValue: (r: any) => r.status ?? "",
+              render: (r: any) => <StatusPill value={r.status} />,
+            },
           ]}
           data={(recruitData.jobs ?? []) as any[]}
           emptyTitle="No active job postings."
@@ -405,13 +713,17 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
       {/* 7. TRAINING & CERTIFICATIONS */}
       {!loading && section === "hr:training-compliance" && certData && (
         <DataTable
+          searchPlaceholder="Search employee or certification..."
+          searchFilter={(r: any, q: string) =>
+            `${r.emp_code ?? ""} ${r.full_name ?? ""} ${r.cert_name ?? ""}`.toLowerCase().includes(q)
+          }
           columns={[
-            { key: "emp_code", header: "Emp ID", render: (r: any) => r.emp_code },
-            { key: "full_name", header: "Employee", render: (r: any) => r.full_name },
+            { key: "emp_code", header: "Emp ID", render: (r: any) => <span className="font-mono">{r.emp_code}</span> },
+            { key: "full_name", header: "Employee", render: (r: any) => <span className="font-semibold text-slate-900">{r.full_name}</span> },
             { key: "cert_name", header: "Certification", render: (r: any) => r.cert_name },
             { key: "issued_date", header: "Issued", render: (r: any) => r.issued_date },
             { key: "expiry_date", header: "Expiry Date", render: (r: any) => r.expiry_date },
-            { key: "status", header: "Status", render: (r: any) => r.status },
+            { key: "status", header: "Status", align: "center", render: (r: any) => <StatusPill value={r.status} /> },
           ]}
           data={(certData.certifications ?? []) as any[]}
           emptyTitle="No certifications."
@@ -421,12 +733,16 @@ export function HrWorkspace({ section, onNavigate }: HrWorkspaceProps) {
       {/* 8. DISCIPLINE & WELFARE */}
       {!loading && section === "hr:discipline-welfare" && discData && (
         <DataTable
+          searchPlaceholder="Search employee or case..."
+          searchFilter={(r: any, q: string) =>
+            `${r.emp_code ?? ""} ${r.full_name ?? ""} ${r.title ?? ""}`.toLowerCase().includes(q)
+          }
           columns={[
-            { key: "emp_code", header: "Emp ID", render: (r: any) => r.emp_code },
-            { key: "full_name", header: "Employee", render: (r: any) => r.full_name },
-            { key: "case_type", header: "Case Type", render: (r: any) => r.case_type },
+            { key: "emp_code", header: "Emp ID", render: (r: any) => <span className="font-mono">{r.emp_code}</span> },
+            { key: "full_name", header: "Employee", render: (r: any) => <span className="font-semibold text-slate-900">{r.full_name}</span> },
+            { key: "case_type", header: "Case Type", render: (r: any) => <StatusPill value={r.case_type} /> },
             { key: "title", header: "Summary", render: (r: any) => r.title },
-            { key: "status", header: "Status", render: (r: any) => r.status },
+            { key: "status", header: "Status", align: "center", render: (r: any) => <StatusPill value={r.status} /> },
           ]}
           data={(discData.cases ?? []) as any[]}
           emptyTitle="No disciplinary cases."

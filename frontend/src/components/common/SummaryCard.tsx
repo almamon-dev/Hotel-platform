@@ -1,3 +1,5 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
 import React from "react";
 
@@ -24,7 +26,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
   subtitle,
   icon: Icon,
   iconColor = "text-[#0d223c]",
-  valueColor = "text-slate-900",
+  valueColor = "text-[#212529]",
   onClick,
   className = "",
   badge,
@@ -39,37 +41,41 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
   };
 
   return (
-    <div
+    <Card
       onClick={onClick}
-      className={`bg-white rounded-[3px] p-2.5 shadow-xs transition-shadow ${
-        isClickable ? "cursor-pointer hover:shadow-sm" : ""
-      } ${className}`}
-    >
-      <div className="flex items-center justify-between">
-        <span className="text-[10.5px] font-bold text-slate-700 truncate">
-          {title}
-        </span>
-        <div className="flex items-center gap-1.5 shrink-0">
-          {badge}
-          {renderIcon()}
-        </div>
-      </div>
-      <div className="my-1">
-        <span
-          className={`text-base font-extrabold tabular-nums ${valueColor} leading-none block truncate`}
-        >
-          {value}
-        </span>
-      </div>
-      {subtitle && (
-        <p
-          className="text-[10px] text-slate-500 truncate"
-          title={typeof subtitle === "string" ? subtitle : undefined}
-        >
-          {subtitle}
-        </p>
+      className={cn(
+        "bg-white rounded-[3px] border border-[#dee2e6] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all",
+        isClickable && "cursor-pointer hover:border-[#ced4da] hover:shadow-xs",
+        className,
       )}
-    </div>
+    >
+      <CardContent className="p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[#495057] truncate">
+            {title}
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {badge}
+            {renderIcon()}
+          </div>
+        </div>
+        <div className="my-1.5">
+          <span
+            className={`text-lg font-bold tabular-nums ${valueColor} leading-tight block truncate`}
+          >
+            {value}
+          </span>
+        </div>
+        {subtitle && (
+          <p
+            className="text-[11px] text-[#6c757d] truncate"
+            title={typeof subtitle === "string" ? subtitle : undefined}
+          >
+            {subtitle}
+          </p>
+        )}
+      </CardContent>
+    </Card>
   );
 };
 
@@ -91,4 +97,3 @@ export const SummaryCardGrid: React.FC<{
 };
 
 export default SummaryCard;
-

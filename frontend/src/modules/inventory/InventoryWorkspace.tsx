@@ -181,7 +181,7 @@ export function InventoryWorkspace({ section, onNavigate }: InventoryWorkspacePr
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-200 bg-white" />
+            <div key={i} className="h-24 animate-pulse rounded-[3px] border border-slate-200 bg-white" />
           ))}
         </div>
       ) : null}
@@ -218,7 +218,7 @@ export function InventoryWorkspace({ section, onNavigate }: InventoryWorkspacePr
 
           <div className="grid gap-4 lg:grid-cols-3">
             {/* Widget: Low Stock Items */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Below Par Level Items
@@ -238,7 +238,7 @@ export function InventoryWorkspace({ section, onNavigate }: InventoryWorkspacePr
             </div>
 
             {/* Widget: Top Consumption */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Top Consumption by Department
@@ -256,7 +256,7 @@ export function InventoryWorkspace({ section, onNavigate }: InventoryWorkspacePr
             </div>
 
             {/* Widget: Receiving, Wastage, Variance & Price Hike */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Receiving, Wastage &amp; Variance
               </h3>
@@ -423,7 +423,7 @@ export function InventoryWorkspace({ section, onNavigate }: InventoryWorkspacePr
       {!loading && section === "inv:grn" && grnData && (
         <div className="space-y-4">
           {(grnData.open_pos ?? []).length > 0 && (
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <h3 className="text-sm font-semibold text-slate-900">Ready to Receive (Approved POs)</h3>
               {(grnData.open_pos ?? []).map((po: any) => (
                 <div key={po.id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
@@ -456,7 +456,7 @@ export function InventoryWorkspace({ section, onNavigate }: InventoryWorkspacePr
       {/* 7. FEFO ISSUE & TRANSFERS */}
       {!loading && section === "inv:issue-transfer" && issueData && (
         <div className="space-y-4">
-          <form onSubmit={handleFefoIssue} className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+          <form onSubmit={handleFefoIssue} className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
             <h3 className="text-sm font-semibold text-slate-900">Issue Stock to Department (FEFO Enforced)</h3>
             <div className="grid gap-3 sm:grid-cols-4">
               <select value={issueStoreId} onChange={(e) => setIssueStoreId(e.target.value)} className="rounded-md border border-slate-300 px-2.5 py-2 text-xs">

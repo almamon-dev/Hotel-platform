@@ -162,7 +162,7 @@ export function RevenueWorkspace({ section, onNavigate }: RevenueWorkspaceProps)
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-200 bg-white" />
+            <div key={i} className="h-24 animate-pulse rounded-[3px] border border-slate-200 bg-white" />
           ))}
         </div>
       ) : null}
@@ -199,7 +199,7 @@ export function RevenueWorkspace({ section, onNavigate }: RevenueWorkspaceProps)
 
           <div className="grid gap-4 lg:grid-cols-3">
             {/* Channel Mix */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Channel Mix &amp; Commission
@@ -217,7 +217,7 @@ export function RevenueWorkspace({ section, onNavigate }: RevenueWorkspaceProps)
             </div>
 
             {/* Competitor Rates */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Competitor Rates &amp; Parity
@@ -237,7 +237,7 @@ export function RevenueWorkspace({ section, onNavigate }: RevenueWorkspaceProps)
             </div>
 
             {/* Pricing Recommendations & Alerts */}
-            <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <div className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Alerts &amp; AI Pricing ({(overview.pending_recommendations ?? []).length})

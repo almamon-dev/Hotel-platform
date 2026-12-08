@@ -153,50 +153,55 @@ export function DataTable<T>({
 
   const startEntry = totalItems === 0 ? 0 : (safePage - 1) * pageSize + 1;
   const endEntry = Math.min(safePage * pageSize, totalItems);
+  const showToolbar = Boolean(
+    (searchable && searchFilter) || toolbarFilters || headerActions,
+  );
 
   return (
-    <div className="bg-white border border-slate-300/80 rounded-[3px] shadow-xs overflow-hidden w-full">
-      {/* Toolbar */}
-      <div className="px-3 py-2 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          {searchable && searchFilter && (
-            <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setPage(1);
-                }}
-                placeholder={searchPlaceholder}
-                className="w-full h-8 bg-transparent border border-slate-300 rounded-[3px] pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-300"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
+    <div className="bg-white border border-[#dee2e6] rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden w-full">
+      {/* Toolbar (hidden when empty so there is no blank strip above the header) */}
+      {showToolbar && (
+        <div className="px-3 py-2 border-b border-[#dee2e6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            {searchable && searchFilter && (
+              <div className="relative w-full sm:w-64">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
                     setPage(1);
                   }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer p-0.5 rounded-full"
-                  aria-label="Clear search"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+                  placeholder={searchPlaceholder}
+                  className="w-full h-8 bg-transparent border border-slate-300 rounded-[3px] pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-300"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setPage(1);
+                    }}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer p-0.5 rounded-full"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+
+            {toolbarFilters}
+          </div>
+
+          {headerActions && (
+            <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+              {headerActions}
             </div>
           )}
-
-          {toolbarFilters}
         </div>
-
-        {headerActions && (
-          <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-            {headerActions}
-          </div>
-        )}
-      </div>
+      )}
 
       {/* Table with subtle top-to-bottom column borders */}
       <div
@@ -206,7 +211,7 @@ export function DataTable<T>({
         <table className="min-w-full w-full text-xs text-slate-700 border-collapse">
           <thead>
             <tr
-              className={`bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold ${
+              className={`bg-[#f8f9fa] border-b border-[#dee2e6] text-[#495057] font-semibold ${
                 compact ? "text-[11px]" : "text-xs"
               }`}
             >
@@ -331,7 +336,7 @@ export function DataTable<T>({
       </div>
 
       {/* Pagination Footer */}
-      <div className="px-3 py-2 border-t border-slate-200/90 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-700">
+      <div className="px-3 py-2 border-t border-[#dee2e6] bg-[#f8f9fa] flex flex-wrap items-center justify-between gap-3 text-xs text-[#495057]">
         <div className="flex items-center gap-3">
           <span>
             Showing <span className="font-semibold text-slate-900">{startEntry}</span> to{" "}

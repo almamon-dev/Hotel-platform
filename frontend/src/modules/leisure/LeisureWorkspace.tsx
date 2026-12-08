@@ -151,7 +151,7 @@ export function LeisureWorkspace({ section, onNavigate }: LeisureWorkspaceProps)
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-200 bg-white" />
+            <div key={i} className="h-24 animate-pulse rounded-[3px] border border-slate-200 bg-white" />
           ))}
         </div>
       ) : null}
@@ -201,7 +201,7 @@ export function LeisureWorkspace({ section, onNavigate }: LeisureWorkspaceProps)
           </SummaryCardGrid>
 
           {/* Unified Time-Slot Resource Booking Form */}
-          <form onSubmit={handleBookSlot} className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+          <form onSubmit={handleBookSlot} className="rounded-[3px] border border-slate-200 bg-white p-4 space-y-3">
             <h3 className="text-sm font-semibold text-slate-900">
               Book Resource Time-Slot (UTC Overlap &amp; Compliance Guarded)
             </h3>

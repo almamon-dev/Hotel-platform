@@ -61,6 +61,108 @@ class HrController extends Controller
         $approvedTotal = (int) $positions->sum('approved_headcount');
         $rosterGap = max(0, $approvedTotal - $activeEmployees->count());
 
+        $separatedCount = $employees->whereIn('status', ['terminated', 'resigned', 'inactive'])->count();
+        $totalHeadcountForTurnover = max(1, $employees->count());
+        $turnoverPct = round(($separatedCount / $totalHeadcountForTurnover) * 100, 1);
+
+        $departments = DB::table('departments')->where('tenant_id', $tenantId)->orderBy('name')->get();
+        $attendanceByEmployee = $attendanceToday->keyBy('employee_id');
+        $departmentsBreakdown = $departments->map(function ($dept) use ($activeEmployees, $positions, $attendanceByEmployee) {
+            $deptEmployees = $activeEmployees->where('department_id', $dept->id);
+            $deptApproved = (int) $positions->where('department_id', $dept->id)->sum('approved_headcount');
+            $present = 0;
+            $late = 0;
+            $absent = 0;
+            $onLeave = 0;
+            foreach ($deptEmployees as $emp) {
+                $att = $attendanceByEmployee->get($emp->id);
+                if (! $att) continue;
+                if ($att->status === 'present') $present++;
+                elseif ($att->status === 'late') $late++;
+                elseif ($att->status === 'absent') $absent++;
+                elseif ($att->status === 'on_leave') $onLeave++;
+            }
+            return [
+                'id' => $dept->id,
+                'name' => $dept->name,
+                'headcount' => $deptEmployees->count(),
+                'approved_headcount' => max($deptApproved, $deptEmployees->count()),
+                'present' => $present,
+                'late' => $late,
+                'absent' => $absent,
+                'on_leave' => $onLeave,
+            ];
+        })->values();
+
+        $shifts = DB::table('shifts')->where('tenant_id', $tenantId)->orderBy('start_time')->get();
+        $rosterToday = DB::table('roster_entries')
+            ->where('tenant_id', $tenantId)
+            ->where('roster_date', $today)
+            ->where('status', 'scheduled')
+            ->get();
+        $shiftCoverage = $shifts->map(fn ($s) => [
+            'id' => $s->id,
+            'code' => $s->code,
+            'name' => $s->name,
+            'shift_type' => $s->shift_type,
+            'start_time' => $s->start_time,
+            'end_time' => $s->end_time,
+            'scheduled_count' => $rosterToday->where('shift_id', $s->id)->count(),
+        ])->values();
+
+        $pendingLeaveItems = DB::table('leave_requests as l')
+            ->join('employees as e', 'e.id', '=', 'l.employee_id')
+            ->leftJoin('departments as d', 'd.id', '=', 'e.department_id')
+            ->join('leave_types as t', 't.id', '=', 'l.leave_type_id')
+            ->where('l.tenant_id', $tenantId)
+            ->where('l.status', 'pending')
+            ->select('l.id', 'l.start_date', 'l.end_date', 'e.emp_code', 'e.full_name', 'd.name as department_name', 't.name as leave_type_name')
+            ->orderBy('l.start_date')
+            ->limit(5)
+            ->get();
+
+        $cutoff30 = date('Y-m-d', strtotime('+30 days'));
+        $certAlerts = DB::table('certifications as c')
+            ->join('employees as e', 'e.id', '=', 'c.employee_id')
+            ->where('c.tenant_id', $tenantId)
+            ->where('c.expiry_date', '<=', $cutoff30)
+            ->select('c.id', 'c.cert_name as title', 'c.expiry_date', 'e.full_name', 'e.emp_code')
+            ->orderBy('c.expiry_date')
+            ->limit(6)
+            ->get()
+            ->map(function ($item) use ($today) {
+                $daysLeft = (int) floor((strtotime($item->expiry_date) - strtotime($today)) / 86400);
+                return [
+                    'type' => 'certification',
+                    'title' => $item->title,
+                    'full_name' => $item->full_name,
+                    'emp_code' => $item->emp_code,
+                    'expiry_date' => $item->expiry_date,
+                    'days_left' => $daysLeft,
+                ];
+            });
+
+        $contractAlerts = $activeEmployees
+            ->filter(fn ($e) => $e->contract_end_date && $e->contract_end_date <= $cutoff30)
+            ->map(function ($e) use ($today) {
+                $daysLeft = (int) floor((strtotime($e->contract_end_date) - strtotime($today)) / 86400);
+                return [
+                    'type' => 'contract',
+                    'title' => 'Employment Contract',
+                    'full_name' => $e->full_name,
+                    'emp_code' => $e->emp_code,
+                    'expiry_date' => $e->contract_end_date,
+                    'days_left' => $daysLeft,
+                ];
+            });
+
+        $expiringAlerts = $certAlerts->concat($contractAlerts)->sortBy('days_left')->take(6)->values();
+        $recentAudit = DB::table('hr_audit_logs')
+            ->where('tenant_id', $tenantId)
+            ->orderByDesc('id')
+            ->limit(5)
+            ->get(['id', 'actor_name', 'action', 'summary', 'created_at']);
+
         return response()->json([
             'headcount' => [
                 'total' => $activeEmployees->count(),
@@ -86,10 +188,15 @@ class HrController extends Controller
                 'pay_date' => $payroll?->pay_date ?? date('Y-m-t'),
                 'total_net_cents' => (int) ($payroll?->total_net_cents ?? 0),
             ],
-            'turnover_pct' => 2.4,
+            'turnover_pct' => $turnoverPct,
             'expiry_alerts_count' => $expiringCerts + $expiringContracts,
             'birthdays_today' => $birthdaysToday->pluck('full_name'),
             'training_pending_count' => $expiringCerts,
+            'departments_breakdown' => $departmentsBreakdown,
+            'shift_coverage' => $shiftCoverage,
+            'pending_leave_items' => $pendingLeaveItems,
+            'expiring_alerts' => $expiringAlerts,
+            'recent_audit' => $recentAudit,
         ]);
     }
 

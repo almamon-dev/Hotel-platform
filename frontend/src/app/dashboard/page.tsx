@@ -1,51 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import {
-  BedDouble,
-  CalendarCheck,
-  CheckCircle2,
-  DollarSign,
-  KeyRound,
-  Loader2,
-  Plus,
-  RefreshCw,
-  Users,
-  X,
-} from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SummaryCard, SummaryCardGrid } from "@/components/common/SummaryCard";
 import { TableActionButtons } from "@/components/common/TableActionButtons";
 import { Button } from "@/components/ui/button";
+import {
+  BookingEngineWorkspace,
+  type BookingEngineSection,
+} from "@/modules/booking-engine/BookingEngineWorkspace";
 import { HmsSidebar, type HmsNavTab } from "@/modules/dashboard/HmsSidebar";
 import { HmsTopbar } from "@/modules/dashboard/HmsTopbar";
-import { AddRoomPanel } from "@/modules/pms/AddRoomPanel";
-import { HmsRoomCard } from "@/modules/pms/HmsRoomCard";
-import { NewBookingPanel } from "@/modules/pms/NewBookingPanel";
-import { ModuleManagerView } from "@/modules/saas-platform/ModuleManagerView";
-import { ModuleWorkspaceView } from "@/modules/saas-platform/ModuleWorkspaceView";
-import {
-  SuperAdminWorkspace,
-  type SuperAdminSection,
-} from "@/modules/super-admin/SuperAdminWorkspace";
-import {
-  TenantOwnerWorkspace,
-  type TenantOwnerSection,
-} from "@/modules/tenant-owner/TenantOwnerWorkspace";
-import {
-  GmExecutiveWorkspace,
-  type GmExecutiveSection,
-} from "@/modules/gm-executive/GmExecutiveWorkspace";
-import {
-  FrontDeskWorkspace,
-  type FrontDeskSection,
-} from "@/modules/front-desk/FrontDeskWorkspace";
-import {
-  HousekeepingWorkspace,
-  type HousekeepingSection,
-} from "@/modules/housekeeping/HousekeepingWorkspace";
 import {
   FbPosWorkspace,
   type FbPosSection,
@@ -55,29 +20,50 @@ import {
   type FinanceSection,
 } from "@/modules/finance/FinanceWorkspace";
 import {
-  InventoryWorkspace,
-  type InventorySection,
-} from "@/modules/inventory/InventoryWorkspace";
+  FrontDeskWorkspace,
+  type FrontDeskSection,
+} from "@/modules/front-desk/FrontDeskWorkspace";
+import {
+  GmExecutiveWorkspace,
+  type GmExecutiveSection,
+} from "@/modules/gm-executive/GmExecutiveWorkspace";
+import {
+  HousekeepingWorkspace,
+  type HousekeepingSection,
+} from "@/modules/housekeeping/HousekeepingWorkspace";
 import {
   HrWorkspace,
   type HrSection,
 } from "@/modules/hr/HrWorkspace";
 import {
-  RevenueWorkspace,
-  type RevenueSection,
-} from "@/modules/revenue/RevenueWorkspace";
+  InventoryWorkspace,
+  type InventorySection,
+} from "@/modules/inventory/InventoryWorkspace";
 import {
   LeisureWorkspace,
   type LeisureSection,
 } from "@/modules/leisure/LeisureWorkspace";
+import { AddRoomPanel } from "@/modules/pms/AddRoomPanel";
+import { HmsRoomCard } from "@/modules/pms/HmsRoomCard";
+import { NewBookingPanel } from "@/modules/pms/NewBookingPanel";
+import {
+  RevenueWorkspace,
+  type RevenueSection,
+} from "@/modules/revenue/RevenueWorkspace";
+import { ModuleManagerView } from "@/modules/saas-platform/ModuleManagerView";
+import { ModuleWorkspaceView } from "@/modules/saas-platform/ModuleWorkspaceView";
 import {
   SecurityWorkspace,
   type SecuritySection,
 } from "@/modules/security/SecurityWorkspace";
 import {
-  BookingEngineWorkspace,
-  type BookingEngineSection,
-} from "@/modules/booking-engine/BookingEngineWorkspace";
+  SuperAdminWorkspace,
+  type SuperAdminSection,
+} from "@/modules/super-admin/SuperAdminWorkspace";
+import {
+  TenantOwnerWorkspace,
+  type TenantOwnerSection,
+} from "@/modules/tenant-owner/TenantOwnerWorkspace";
 import {
   apiRequest,
   clearAuthSession,
@@ -96,6 +82,20 @@ import type {
   Room,
   User,
 } from "@/types/hotel.types";
+import {
+  BedDouble,
+  CalendarCheck,
+  CheckCircle2,
+  DollarSign,
+  KeyRound,
+  Loader2,
+  Plus,
+  RefreshCw,
+  Users,
+  X,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 const BOOKING_STATUS_BADGE: Record<Booking["status"], string> = {
   confirmed: "bg-sky-50 text-sky-700 border-sky-200",
@@ -366,7 +366,7 @@ export default function HmsDashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#F1F3F6]">
+      <div className="min-h-screen grid place-items-center bg-[#f4f6f9]">
         <div className="flex items-center gap-2.5 text-sm font-medium text-[#0d223c]">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading your Hotel HMS workspace...
@@ -377,7 +377,7 @@ export default function HmsDashboardPage() {
 
   if (!data) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#F1F3F6] p-6">
+      <div className="min-h-screen grid place-items-center bg-[#f4f6f9] p-6">
         <div className="max-w-md rounded-[3px] bg-white p-6 text-center shadow-xs space-y-4">
           <p className="text-sm text-red-600">{error ?? "Unable to load workspace."}</p>
           <Button
@@ -399,7 +399,7 @@ export default function HmsDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F1F3F6] text-slate-900">
+    <div className="min-h-screen flex bg-[#f4f6f9] text-[#212529]">
       <HmsSidebar
         tenant={tenant}
         user={user}
@@ -431,7 +431,7 @@ export default function HmsDashboardPage() {
           onLogout={() => void handleLogout()}
         />
 
-        <main className="flex-1 p-4 space-y-3.5 max-w-[1400px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:px-6 space-y-3.5 w-full">
           <PageHeader
             title={
               activeTab === "overview"
@@ -526,29 +526,79 @@ export default function HmsDashboardPage() {
                                               : activeTab === "pos:reservations"
                                                 ? "Table Reservations & Bar Tabs"
                                                 : "POS Cashier Shifts (X / Z Reports)"
-                                    : activeTab.startsWith("module:")
-                          ? (modules.find((m) => `module:${m.key}` === activeTab)?.name ??
-                            "Module Workspace")
-                          : "Hotel Workspace Settings"
+                                    : activeTab.startsWith("hr:")
+                                      ? activeTab === "hr:overview"
+                                        ? "HR & Workforce — Overview"
+                                        : activeTab === "hr:employees"
+                                          ? "Staff Directory & Profiles"
+                                          : activeTab === "hr:attendance-roster"
+                                            ? "Attendance, Shifts & Roster"
+                                            : activeTab === "hr:leave"
+                                              ? "Leave Requests & Balances"
+                                              : activeTab === "hr:payroll"
+                                                ? "Monthly Payroll & Payslips"
+                                                : activeTab === "hr:recruitment"
+                                                  ? "Recruitment & Open Positions"
+                                                  : activeTab === "hr:training-compliance"
+                                                    ? "Training & Compliance Certificates"
+                                                    : activeTab === "hr:discipline-welfare"
+                                                      ? "Discipline & Staff Welfare"
+                                                      : "HR Audit Logs"
+                                      : activeTab.startsWith("module:")
+                                        ? (modules.find((m) => `module:${m.key}` === activeTab)?.name ??
+                                          "Module Workspace")
+                                        : "Hotel Workspace Settings"
             }
-            description={`${tenant.name} · ${tenant.subdomain}.${getRootHost()}`}
-            breadcrumbs={[
-              { label: tenant.name, onClick: () => setActiveTab("overview") },
-              {
-                label: activeTab.startsWith("module:")
-                  ? (modules.find((m) => `module:${m.key}` === activeTab)?.name ?? "Module")
-                  : activeTab.charAt(0).toUpperCase() + activeTab.slice(1),
-              },
-            ]}
+            badge={
+              <span className="inline-flex items-center rounded-[3px] border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                {tenant.subdomain}.{getRootHost()}
+              </span>
+            }
+            breadcrumbs={(() => {
+              const rootCrumb = { label: tenant.name, onClick: () => setActiveTab("overview") };
+              if (activeTab.startsWith("module:")) {
+                const modName = modules.find((m) => `module:${m.key}` === activeTab)?.name ?? "Module";
+                return [rootCrumb, { label: modName }];
+              }
+              const groupMap: Record<string, { group: string; tab: HmsNavTab }> = {
+                hr: { group: "HR & Workforce", tab: "hr:overview" },
+                fd: { group: "Front Desk", tab: "fd:overview" },
+                hk: { group: "Housekeeping", tab: "hk:overview" },
+                pos: { group: "F&B / POS", tab: "pos:overview" },
+                gm: { group: "Executive", tab: "gm:overview" },
+                owner: { group: "Owner", tab: "owner:overview" },
+                sa: { group: "Platform", tab: "sa:overview" },
+              };
+              const [prefix, sub] = activeTab.split(":");
+              if (sub && groupMap[prefix]) {
+                const subLabel = sub
+                  .split("-")
+                  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                  .join(" ");
+                return [
+                  rootCrumb,
+                  {
+                    label: groupMap[prefix].group,
+                    onClick: activeTab === groupMap[prefix].tab ? undefined : () => setActiveTab(groupMap[prefix].tab),
+                  },
+                  ...(activeTab === groupMap[prefix].tab ? [] : [{ label: subLabel }]),
+                ];
+              }
+              return [
+                rootCrumb,
+                { label: activeTab.charAt(0).toUpperCase() + activeTab.slice(1) },
+              ];
+            })()}
             actions={
               <>
                 <button
                   type="button"
+                  title="Refresh"
+                  aria-label="Refresh"
                   onClick={() => void loadOverview(true)}
-                  className="h-8 px-2.5 rounded-[3px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="h-8 w-8 rounded-[3px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
-                  <span>Refresh</span>
                 </button>
                 <button
                   type="button"
@@ -667,11 +717,10 @@ export default function HmsDashboardPage() {
                       key={pill.value}
                       type="button"
                       onClick={() => setRoomFilter(pill.value)}
-                      className={`inline-flex items-center gap-1 rounded-[3px] px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${
-                        roomFilter === pill.value
+                      className={`inline-flex items-center gap-1 rounded-[3px] px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${roomFilter === pill.value
                           ? "bg-[#006a4e] text-white"
                           : "bg-white text-slate-600 shadow-xs hover:bg-slate-50"
-                      }`}
+                        }`}
                     >
                       {pill.label}
                       <span className="text-[10px] opacity-80">({pill.count})</span>
@@ -716,11 +765,10 @@ export default function HmsDashboardPage() {
                       key={f.value}
                       type="button"
                       onClick={() => setBookingStatusFilter(f.value)}
-                      className={`h-8 rounded-[3px] px-2.5 text-xs font-semibold cursor-pointer transition-colors ${
-                        bookingStatusFilter === f.value
+                      className={`h-8 rounded-[3px] px-2.5 text-xs font-semibold cursor-pointer transition-colors ${bookingStatusFilter === f.value
                           ? "bg-[#0d223c] text-white"
                           : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-                      }`}
+                        }`}
                     >
                       {f.label}
                     </button>
@@ -909,28 +957,28 @@ export default function HmsDashboardPage() {
 
           {/* Hotel Settings */}
           {activeTab === "settings" && (
-            <section className="rounded-[3px] bg-white p-5 max-w-2xl shadow-xs space-y-4">
+            <section className="rounded-[3px] bg-white border border-[#dee2e6] p-5 max-w-4xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-4">
               <h2 className="text-xs font-bold text-slate-800">
                 Hotel Tenant Workspace Details
               </h2>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="rounded-[3px] bg-[#F1F3F6] p-3">
+                <div className="rounded-[3px] bg-[#f8f9fa] border border-[#dee2e6] p-3">
                   <dt className="text-[10.5px] font-bold text-slate-600">Hotel Name</dt>
                   <dd className="mt-1 font-semibold text-slate-900">{tenant.name}</dd>
                 </div>
-                <div className="rounded-[3px] bg-[#F1F3F6] p-3">
+                <div className="rounded-[3px] bg-[#f8f9fa] border border-[#dee2e6] p-3">
                   <dt className="text-[10.5px] font-bold text-slate-600">Workspace Domain</dt>
                   <dd className="mt-1 font-mono font-semibold text-[#00687f]">
                     {tenant.subdomain}.{getRootHost()}
                   </dd>
                 </div>
-                <div className="rounded-[3px] bg-[#F1F3F6] p-3">
+                <div className="rounded-[3px] bg-[#f8f9fa] border border-[#dee2e6] p-3">
                   <dt className="text-[10.5px] font-bold text-slate-600">Location</dt>
                   <dd className="mt-1 font-semibold text-slate-900">
                     {tenant.city}, {tenant.country}
                   </dd>
                 </div>
-                <div className="rounded-[3px] bg-[#F1F3F6] p-3">
+                <div className="rounded-[3px] bg-[#f8f9fa] border border-[#dee2e6] p-3">
                   <dt className="text-[10.5px] font-bold text-slate-600">Owner Account</dt>
                   <dd className="mt-1 font-semibold text-slate-900">
                     {user.name} ({user.email})

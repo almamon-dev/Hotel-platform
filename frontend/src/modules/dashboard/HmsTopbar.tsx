@@ -290,7 +290,7 @@ export function HmsTopbar({
   }, [searchQuery, modules]);
 
   return (
-    <header className="h-14 sm:h-[60px] bg-white border-b border-slate-200/80 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-5 gap-4">
+    <header className="h-14 sm:h-[60px] bg-white border-b border-[#dee2e6] sticky top-0 z-30 flex items-center justify-between px-4 sm:px-5 gap-4">
       <div className="flex items-center gap-3.5 min-w-0 flex-1">
         <button
           type="button"

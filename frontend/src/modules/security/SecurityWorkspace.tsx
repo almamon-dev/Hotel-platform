@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
+import { SummaryCard, SummaryCardGrid } from "@/components/common/SummaryCard";
 import { apiRequest } from "@/services/auth.service";
 
 export type SecuritySection =
@@ -458,50 +459,79 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
 
       {!loading && section === "sec:overview" && overview && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            <div className={`rounded-xl border p-4 ${overview.kpis.threat_level === "EMERGENCY" ? "bg-red-50 border-red-300" : overview.kpis.threat_level === "ELEVATED" ? "bg-amber-50 border-amber-300" : "bg-emerald-50 border-emerald-200"}`}>
-              <div className="text-xs text-slate-500">Security Threat Level</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.threat_level}</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Visitors Inside / Blacklist</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.visitors_inside} / <span className="text-red-600">{overview.kpis.blacklist_hits}</span></div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Open Incidents / Alarms</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.open_incidents} / <span className="text-amber-600">{overview.kpis.active_alarms}</span></div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Guards On Duty / Shortages</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.guards_on_duty} / <span className="text-red-600">{overview.kpis.post_shortages}</span></div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">CCTV Online / Offline</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.cctv_online} / <span className="text-red-600">{overview.kpis.cctv_offline}</span></div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Missed Patrols</div>
-              <div className="text-xl font-bold mt-1 text-amber-700">{overview.kpis.patrols_missed}</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Access Exceptions</div>
-              <div className="text-xl font-bold mt-1 text-red-700">{overview.kpis.access_exceptions}</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Keys Issued Out</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.keys_issued}</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Lost & Found Open</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.lost_found_open}</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Visitors Registered Today</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.visitors_today}</div>
-            </div>
-          </div>
+          <SummaryCardGrid columns={5}>
+            <SummaryCard
+              title="Security Threat Level"
+              value={overview.kpis.threat_level}
+              className={
+                overview.kpis.threat_level === "EMERGENCY"
+                  ? "bg-red-50 border border-red-300"
+                  : overview.kpis.threat_level === "ELEVATED"
+                    ? "bg-amber-50 border border-amber-300"
+                    : "bg-emerald-50 border border-emerald-200"
+              }
+            />
+            <SummaryCard
+              title="Visitors Inside / Blacklist"
+              value={
+                <>
+                  {overview.kpis.visitors_inside} /{" "}
+                  <span className="text-red-600">{overview.kpis.blacklist_hits}</span>
+                </>
+              }
+            />
+            <SummaryCard
+              title="Open Incidents / Alarms"
+              value={
+                <>
+                  {overview.kpis.open_incidents} /{" "}
+                  <span className="text-amber-600">{overview.kpis.active_alarms}</span>
+                </>
+              }
+            />
+            <SummaryCard
+              title="Guards On Duty / Shortages"
+              value={
+                <>
+                  {overview.kpis.guards_on_duty} /{" "}
+                  <span className="text-red-600">{overview.kpis.post_shortages}</span>
+                </>
+              }
+            />
+            <SummaryCard
+              title="CCTV Online / Offline"
+              value={
+                <>
+                  {overview.kpis.cctv_online} /{" "}
+                  <span className="text-red-600">{overview.kpis.cctv_offline}</span>
+                </>
+              }
+            />
+            <SummaryCard
+              title="Missed Patrols"
+              value={overview.kpis.patrols_missed}
+              valueColor="text-amber-700"
+            />
+            <SummaryCard
+              title="Access Exceptions"
+              value={overview.kpis.access_exceptions}
+              valueColor="text-red-700"
+            />
+            <SummaryCard
+              title="Keys Issued Out"
+              value={overview.kpis.keys_issued}
+            />
+            <SummaryCard
+              title="Lost & Found Open"
+              value={overview.kpis.lost_found_open}
+            />
+            <SummaryCard
+              title="Visitors Registered Today"
+              value={overview.kpis.visitors_today}
+            />
+          </SummaryCardGrid>
 
-          <div className="rounded-xl border bg-white p-4 space-y-3">
+          <div className="rounded-[3px] border bg-white p-4 space-y-3">
             <h3 className="font-semibold text-slate-900">Control Room Live Alarms (Normalized Hardware & IoT Feed)</h3>
             <DataTable data={overview.alarms} columns={alarmCols} emptyTitle="No active alarms" />
           </div>
@@ -510,7 +540,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
 
       {!loading && section === "sec:visitors" && (
         <div className="space-y-6">
-          <form onSubmit={handleRegisterVisitor} className="rounded-xl border bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <form onSubmit={handleRegisterVisitor} className="rounded-[3px] border bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
             <input value={vName} onChange={(e) => setVName(e.target.value)} placeholder="Visitor Full Name" required className="border rounded px-3 py-2 text-sm" />
             <input value={vIdNo} onChange={(e) => setVIdNo(e.target.value)} placeholder="NID / Passport No (mandatory)" required className="border rounded px-3 py-2 text-sm" />
             <input value={vPhoto} onChange={(e) => setVPhoto(e.target.value)} placeholder="Photo URL (mandatory)" required className="border rounded px-3 py-2 text-sm" />
@@ -524,7 +554,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             <button type="submit" className="rounded bg-slate-900 text-white px-4 py-2 text-sm font-medium">Register & Screen Blacklist</button>
           </form>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Visitor Log (ID + Photo + Blacklist Screening)</h3>
             <DataTable
               data={visitors}
@@ -539,7 +569,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3 text-red-700">Active Security Blacklist</h3>
             <DataTable
               data={blacklist}
@@ -562,7 +592,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             <button onClick={() => handleEmergencyLock("lockdown")} className="px-4 py-2 rounded bg-red-700 text-white text-sm font-medium">Security Lockdown All Doors</button>
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Smart Doors & Fire Panels (Vendor Adapter Layer)</h3>
             <DataTable
               data={devices}
@@ -576,7 +606,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Key & Master Key Registry</h3>
             <DataTable
               data={keys}
@@ -597,7 +627,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Recent Access Logs</h3>
             <DataTable
               data={accessLogs}
@@ -615,7 +645,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
 
       {!loading && section === "sec:incidents" && (
         <div className="space-y-6">
-          <form onSubmit={handleCreateIncident} className="rounded-xl border bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <form onSubmit={handleCreateIncident} className="rounded-[3px] border bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
             <input value={incTitle} onChange={(e) => setIncTitle(e.target.value)} placeholder="Incident Title" required className="border rounded px-3 py-2 text-sm" />
             <select value={incCategory} onChange={(e) => setIncCategory(e.target.value)} className="border rounded px-3 py-2 text-sm">
               <option value="suspicious">Suspicious</option>
@@ -636,7 +666,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             <button type="submit" className="rounded bg-slate-900 text-white px-4 py-2 text-sm font-medium">Log Incident</button>
           </form>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Incident Register (Immutable — Close Only With Resolution)</h3>
             <DataTable
               data={incidents}
@@ -665,7 +695,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
 
       {!loading && section === "sec:guards-patrol" && (
         <div className="space-y-6">
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Guard Posts & Coverage</h3>
             <DataTable
               data={posts}
@@ -679,7 +709,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Patrol Routes (QR/NFC Checkpoints)</h3>
             <DataTable
               data={patrols}
@@ -693,7 +723,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Active Guard Roster & Equipment</h3>
             <DataTable
               data={guards}
@@ -711,7 +741,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
 
       {!loading && section === "sec:cctv-emergency" && (
         <div className="space-y-6">
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">CCTV Cameras & Recording Health</h3>
             <DataTable
               data={cameras}
@@ -726,7 +756,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Fire & Life-Safety Equipment Inspections</h3>
             <DataTable
               data={equipment}
@@ -745,7 +775,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
 
       {!loading && section === "sec:property-audit" && (
         <div className="space-y-6">
-          <form onSubmit={handleCreatePropertyLog} className="rounded-xl border bg-white p-4 grid grid-cols-1 md:grid-cols-5 gap-3">
+          <form onSubmit={handleCreatePropertyLog} className="rounded-[3px] border bg-white p-4 grid grid-cols-1 md:grid-cols-5 gap-3">
             <select value={propType} onChange={(e) => setPropType(e.target.value)} className="border rounded px-3 py-2 text-sm">
               <option value="lost_found">Lost & Found</option>
               <option value="property_pass">Property Pass</option>
@@ -758,7 +788,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             <button type="submit" className="rounded bg-slate-900 text-white px-4 py-2 text-sm font-medium">Log Entry</button>
           </form>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Lost & Found, Property Pass & Parking</h3>
             <DataTable
               data={propertyLogs}
@@ -773,7 +803,7 @@ export function SecurityWorkspace({ section }: SecurityWorkspaceProps) {
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Security Immutable Audit Trail</h3>
             <DataTable
               data={auditLogs}

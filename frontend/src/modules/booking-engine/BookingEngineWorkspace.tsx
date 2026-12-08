@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { DataTable } from "@/components/common/DataTable";
+import { SummaryCard, SummaryCardGrid } from "@/components/common/SummaryCard";
 import { apiRequest } from "@/services/auth.service";
 import { formatMoney } from "@/services/pricing.service";
 
@@ -196,26 +197,33 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
 
       {!loading && section === "be:overview" && overview && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Direct Revenue (Confirmed)</div>
-              <div className="text-xl font-bold mt-1">{formatMoney(overview.kpis.direct_revenue_cents)}</div>
-            </div>
-            <div className="rounded-xl border bg-emerald-50 border-emerald-200 p-4">
-              <div className="text-xs text-emerald-700">OTA Commission Saved (18%)</div>
-              <div className="text-xl font-bold mt-1 text-emerald-800">{formatMoney(overview.kpis.commission_saved_cents)}</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Confirmed / Conversion</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.confirmed_count} ({overview.kpis.conversion_pct}%)</div>
-            </div>
-            <div className="rounded-xl border bg-white p-4">
-              <div className="text-xs text-slate-500">Active 10-Min Holds / Abandoned</div>
-              <div className="text-xl font-bold mt-1">{overview.kpis.active_holds} / <span className="text-amber-700">{overview.kpis.abandoned_carts}</span></div>
-            </div>
-          </div>
+          <SummaryCardGrid columns={4}>
+            <SummaryCard
+              title="Direct Revenue (Confirmed)"
+              value={formatMoney(overview.kpis.direct_revenue_cents)}
+            />
+            <SummaryCard
+              title="OTA Commission Saved (18%)"
+              value={formatMoney(overview.kpis.commission_saved_cents)}
+              valueColor="text-emerald-800"
+              className="bg-emerald-50 border border-emerald-200"
+            />
+            <SummaryCard
+              title="Confirmed / Conversion"
+              value={`${overview.kpis.confirmed_count} (${overview.kpis.conversion_pct}%)`}
+            />
+            <SummaryCard
+              title="Active 10-Min Holds / Abandoned"
+              value={
+                <>
+                  {overview.kpis.active_holds} /{" "}
+                  <span className="text-amber-700">{overview.kpis.abandoned_carts}</span>
+                </>
+              }
+            />
+          </SummaryCardGrid>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Active Promo Codes</h3>
             <DataTable
               data={overview.promos}
@@ -233,7 +241,7 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
 
       {!loading && section === "be:config" && (
         <div className="space-y-6">
-          <form onSubmit={handleSaveConfig} className="rounded-xl border bg-white p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <form onSubmit={handleSaveConfig} className="rounded-[3px] border bg-white p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs text-slate-500 mb-1">Hotel Brand Name</label>
               <input value={cfgHotel} onChange={(e) => setCfgHotel(e.target.value)} className="w-full border rounded px-3 py-2 text-sm" />
@@ -259,7 +267,7 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
             </div>
           </form>
 
-          <div className="rounded-xl border bg-white p-5 space-y-2">
+          <div className="rounded-[3px] border bg-white p-5 space-y-2">
             <h3 className="font-semibold text-sm">Embeddable Website Widget Snippet</h3>
             <pre className="rounded bg-slate-900 text-slate-100 p-3 text-xs overflow-x-auto">{`<iframe src="http://localhost:3010/book" style="width:100%;height:780px;border:0;border-radius:12px;" title="Direct Hotel Booking"></iframe>`}</pre>
           </div>
@@ -268,14 +276,14 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
 
       {!loading && section === "be:offers" && (
         <div className="space-y-6">
-          <form onSubmit={handleCreatePromo} className="rounded-xl border bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <form onSubmit={handleCreatePromo} className="rounded-[3px] border bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
             <input value={promoCode} onChange={(e) => setPromoCode(e.target.value)} placeholder="Promo Code (e.g. WINTER20)" required className="border rounded px-3 py-2 text-sm" />
             <input type="number" value={promoVal} onChange={(e) => setPromoVal(e.target.value)} placeholder="Discount %" required className="border rounded px-3 py-2 text-sm" />
             <input type="number" value={promoMinNights} onChange={(e) => setPromoMinNights(e.target.value)} placeholder="Min Nights" required className="border rounded px-3 py-2 text-sm" />
             <button type="submit" className="rounded bg-slate-900 text-white px-4 py-2 text-sm font-semibold">Create Promo Code</button>
           </form>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <DataTable
               data={promos}
               columns={[
@@ -292,7 +300,7 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
 
       {!loading && section === "be:bookings" && (
         <div className="space-y-6">
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Direct Online Bookings</h3>
             <DataTable
               data={bookings}
@@ -308,7 +316,7 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
             />
           </div>
 
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-[3px] border bg-white p-4">
             <h3 className="font-semibold mb-3">Tokenized Payments & Idempotency Log</h3>
             <DataTable
               data={payments}
@@ -326,7 +334,7 @@ export function BookingEngineWorkspace({ section }: BookingEngineWorkspaceProps)
       )}
 
       {!loading && section === "be:audit" && (
-        <div className="rounded-xl border bg-white p-4">
+        <div className="rounded-[3px] border bg-white p-4">
           <h3 className="font-semibold mb-3">Booking Engine Audit Log</h3>
           <DataTable
             data={auditLogs}

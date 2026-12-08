@@ -35,7 +35,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
     <div className="min-h-screen flex flex-col bg-white text-[#111827]">
       {/* Radisson-style crisp hospitality header */}
       <header className="sticky top-0 z-30 h-13 border-b border-[#e5e8ee] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6">
+        <div className="mx-auto flex h-full max-w-[1440px] 2xl:max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-[#0d223c] text-xs font-bold tracking-widest text-white">
               AH
@@ -74,7 +74,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
 
       {/* Main Two-Column Corporate Hospitality Content */}
       <main className="flex-1 flex items-center bg-[#f7f8fa]">
-        <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 lg:grid-cols-[1fr_1.02fr] gap-0 lg:py-6 lg:px-6">
+        <div className="mx-auto grid w-full max-w-[1440px] 2xl:max-w-[1600px] grid-cols-1 lg:grid-cols-[1fr_1.02fr] gap-0 lg:py-6 lg:px-8">
           {/* Left Form Panel */}
           <section className="bg-white px-6 py-6 sm:px-8 sm:py-7 lg:rounded-l-[4px] lg:border lg:border-r-0 lg:border-[#e5e8ee] flex flex-col justify-between">
             <div>
@@ -153,7 +153,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
 
       {/* Subtle Corporate Footer */}
       <footer className="border-t border-[#e5e8ee] bg-white py-3">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-6 text-[11px] text-[#6b7280]">
+        <div className="mx-auto flex max-w-[1440px] 2xl:max-w-[1600px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 text-[11px] text-[#6b7280]">
           <span>© {new Date().getFullYear()} Aurelia Hotel Group. All rights reserved.</span>
           <div className="flex items-center gap-5">
             <span>Privacy Policy</span>
